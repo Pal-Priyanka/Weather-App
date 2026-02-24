@@ -1,5 +1,5 @@
 // Replace 'YOUR_API_KEY_HERE' with your free OpenWeatherMap API key from https://openweathermap.org/api
-const API_KEY = 'YOUR_API_KEY_HERE';
+const API_KEY = 'f9bd9f15c2dfa50b000c51135bf7708b';
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 // DOM Elements
@@ -90,7 +90,7 @@ function displayWeather(data) {
     document.getElementById('current-date').textContent = formatDate();
     document.getElementById('weather-icon').src = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
     document.getElementById('weather-desc').textContent = description;
-    
+
     // Set initial units based on toggle state
     updateTemperatureDisplay();
 
@@ -118,14 +118,14 @@ function updateTemperatureDisplay() {
 
     // Smooth transition effect for numbers
     tempElement.style.opacity = '0';
-    
+
     setTimeout(() => {
         if (isCelsius) {
             tempElement.textContent = Math.round(tempCelsius);
             feelsLikeElement.textContent = `${Math.round(feelsLikeCelsius)}°C`;
         } else {
-            const tempF = (tempCelsius * 9/5) + 32;
-            const feelsLikeF = (feelsLikeCelsius * 9/5) + 32;
+            const tempF = (tempCelsius * 9 / 5) + 32;
+            const feelsLikeF = (feelsLikeCelsius * 9 / 5) + 32;
             tempElement.textContent = Math.round(tempF);
             feelsLikeElement.textContent = `${Math.round(feelsLikeF)}°F`;
         }
@@ -157,13 +157,13 @@ function showLoading() {
 function showError(message) {
     loadingSection.classList.add('hidden');
     weatherDisplay.classList.add('hidden');
-    
+
     if (message) {
         document.getElementById('error-message').textContent = message;
     } else {
         document.getElementById('error-message').textContent = "City not found. Please check the spelling and try again.";
     }
-    
+
     errorCard.classList.remove('hidden');
 }
 
@@ -173,7 +173,7 @@ function showError(message) {
 function handleEmptyInput() {
     cityInput.classList.add('shake');
     inputMessage.classList.add('show');
-    
+
     setTimeout(() => {
         cityInput.classList.remove('shake');
         inputMessage.classList.remove('show');
@@ -205,16 +205,16 @@ function getCurrentLocation() {
  */
 function formatDate() {
     const now = new Date();
-    const options = { 
-        weekday: 'long', 
-        day: 'numeric', 
-        month: 'short', 
+    const options = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short',
         year: 'numeric',
         hour: 'numeric',
         minute: 'numeric',
-        hour12: true 
+        hour12: true
     };
-    
+
     // Example: Tuesday, 24 Feb 2026 | 3:45 PM
     const formatted = now.toLocaleDateString('en-GB', options);
     return formatted.replace(', ', ' | ');
