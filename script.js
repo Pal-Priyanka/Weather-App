@@ -1,5 +1,5 @@
 // Replace 'YOUR_API_KEY_HERE' with your free OpenWeatherMap API key from https://openweathermap.org/api
-const API_KEY = 'f9bd9f15c2dfa50b000c51135bf7708b';
+const API_KEY = '77a0fbcb8cec2f3fbbbbca1d00bd24ba';
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 // DOM Elements
