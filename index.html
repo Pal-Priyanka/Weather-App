@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | Real-time Weather Updates</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (v6.4.0) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Weather Card -->
+        <div class="weather-card">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <div class="input-message" id="input-message">Please enter a city name</div>
+                    <button id="search-btn" title="Search"><i class="fas fa-search"></i></button>
+                </div>
+                <button id="location-btn" class="location-btn" title="Current Location">
+                    <i class="fas fa-crosshairs"></i>
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Weather Display Section -->
+            <div id="weather-display" class="weather-display hidden">
+                <div class="location-time">
+                    <h1 id="city-name">London, GB</h1>
+                    <p id="current-date">Tuesday, 24 Feb 2026 | 3:45 PM</p>
+                </div>
+
+                <div class="main-weather">
+                    <div class="weather-icon-wrapper">
+                        <img id="weather-icon" src="https://openweathermap.org/img/wn/01d@4x.png" alt="Weather Icon">
+                    </div>
+                    <div class="weather-info">
+                        <p id="weather-desc">Clear Sky</p>
+                        <div class="temp-container">
+                            <span id="temp-value">15</span><span class="unit">°</span>
+                            <div class="toggle-container">
+                                <input type="checkbox" id="unit-toggle" class="toggle-checkbox">
+                                <label for="unit-toggle" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-temperature-half"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Feels Like</span>
+                            <span class="stat-value" id="feels-like">14°C</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-droplet"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Humidity</span>
+                            <span class="stat-value" id="humidity">45%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Wind Speed</span>
+                            <span class="stat-value" id="wind-speed">12 km/h</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-eye"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Visibility</span>
+                            <span class="stat-value" id="visibility">10 km</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error-card" class="error-card hidden">
+                <i class="fas fa-circle-exclamation"></i>
+                <p id="error-message">City not found. Please check the spelling and try again.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Entry -->
+    <script src="script.js" defer></script>
+</body>
+</html>
